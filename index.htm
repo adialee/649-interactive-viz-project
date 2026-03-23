@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    #vis.vega-embed {
+      width: 100%;
+      display: flex;
+    }
+
+    #vis.vega-embed details,
+    #vis.vega-embed details summary {
+      position: relative;
+    }
+  </style>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega@5"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-lite@5.20.1"></script>
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/vega-embed@6"></script>
+</head>
+<body>
+  <div>Visualization 1</div>
+  <div id="vis1"></div><br/>
+    <p>Most users leave reviews infrequently, typically within the 0–10% range. Lenient users consistently exhibit higher review rates than Critical and Neutral users</p>
+
+  <br/>
+  <br/>
+
+  <div>Visualization 2</div>
+  <div id="vis2"></div> <br/>
+    <p>There is a slight V-shaped trend, suggesting users are more likely to leave reviews for extreme ratings than neutral ones. When examining variability, books with low rating variability generally receive more reviews overall, while highly variable (more controversial) books show increased reviews at lower ratings</p>
+<script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}, "axis": {"labelFontSize": 11, "titleFontSize": 13}, "title": {"fontSize": 16}}, "data": {"name": "data-9d700ea18f98d53cb38b0853b5c37c03"}, "mark": {"type": "line", "point": true}, "encoding": {"color": {"condition": {"param": "param_6", "field": "group", "scale": {"domain": ["Low", "Medium", "High"], "range": ["#a6cee3", "#1f78b4", "#08306b"]}, "sort": ["Low", "Medium", "High"], "title": "Group Level", "type": "nominal"}, "value": "lightgray"}, "tooltip": [{"field": "review_rate", "type": "quantitative"}, {"field": "num_reviews", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "rating", "title": "Rating", "type": "ordinal"}, "y": {"field": "review_rate", "title": "Review Rate", "type": "quantitative"}}, "height": 350, "params": [{"name": "param_8", "select": {"type": "point", "fields": ["type"]}, "bind": {"input": "select", "options": ["Popularity", "Variability"], "name": "Show: "}, "value": "Popularity"}, {"name": "param_6", "select": {"type": "point", "fields": ["group"], "toggle": true}, "bind": "legend"}], "title": "GoodReads Review Trends by Rating, Popularity, and Variability", "transform": [{"filter": {"param": "param_8"}}], "width": 600, "$schema": "https://vega.github.io/schema/vega-lite/v5.8.0.json", "datasets": {"data-9d700ea18f98d53cb38b0853b5c37c03": [{"rating": 1, "review_rate": 0.396081909061593, "num_reviews": 24565, "group": "Low", "type": "Popularity"}, {"rating": 1, "review_rate": 0.32615880620671645, "num_reviews": 36217, "group": "Medium", "type": "Popularity"}, {"rating": 1, "review_rate": 0.19805514279902, "num_reviews": 358277, "group": "High", "type": "Popularity"}, {"rating": 2, "review_rate": 0.3209153322688373, "num_reviews": 63711, "group": "Low", "type": "Popularity"}, {"rating": 2, "review_rate": 0.26001079595642357, "num_reviews": 95373, "group": "Medium", "type": "Popularity"}, {"rating": 2, "review_rate": 0.15989033645632622, "num_reviews": 869731, "group": "High", "type": "Popularity"}, {"rating": 3, "review_rate": 0.27580435603037673, "num_reviews": 184894, "group": "Low", "type": "Popularity"}, {"rating": 3, "review_rate": 0.2165281814088658, "num_reviews": 280370, "group": "Medium", "type": "Popularity"}, {"rating": 3, "review_rate": 0.1168855142495815, "num_reviews": 2428292, "group": "High", "type": "Popularity"}, {"rating": 4, "review_rate": 0.3226328647701367, "num_reviews": 304136, "group": "Low", "type": "Popularity"}, {"rating": 4, "review_rate": 0.2568188768451864, "num_reviews": 476163, "group": "Medium", "type": "Popularity"}, {"rating": 4, "review_rate": 0.12222140666924623, "num_reviews": 4144551, "group": "High", "type": "Popularity"}, {"rating": 5, "review_rate": 0.3675763574660634, "num_reviews": 301542, "group": "Low", "type": "Popularity"}, {"rating": 5, "review_rate": 0.30050392985768376, "num_reviews": 468589, "group": "Medium", "type": "Popularity"}, {"rating": 5, "review_rate": 0.12993126853887066, "num_reviews": 4205502, "group": "High", "type": "Popularity"}, {"rating": 1, "review_rate": 0.1958574680520183, "num_reviews": 8690, "group": "Low", "type": "Variability"}, {"rating": 1, "review_rate": 0.19769364459755837, "num_reviews": 121598, "group": "Medium", "type": "Variability"}, {"rating": 1, "review_rate": 0.2183383298615968, "num_reviews": 288771, "group": "High", "type": "Variability"}, {"rating": 2, "review_rate": 0.20150681896013375, "num_reviews": 60018, "group": "Low", "type": "Variability"}, {"rating": 2, "review_rate": 0.16791200648581678, "num_reviews": 447778, "group": "Medium", "type": "Variability"}, {"rating": 2, "review_rate": 0.17137136827646818, "num_reviews": 521019, "group": "High", "type": "Variability"}, {"rating": 3, "review_rate": 0.16210696043104608, "num_reviews": 412001, "group": "Low", "type": "Variability"}, {"rating": 3, "review_rate": 0.12120658629198508, "num_reviews": 1480473, "group": "Medium", "type": "Variability"}, {"rating": 3, "review_rate": 0.12538308534106227, "num_reviews": 1001082, "group": "High", "type": "Variability"}, {"rating": 4, "review_rate": 0.1706226630708623, "num_reviews": 1088008, "group": "Low", "type": "Variability"}, {"rating": 4, "review_rate": 0.12447020212924913, "num_reviews": 2538252, "group": "Medium", "type": "Variability"}, {"rating": 4, "review_rate": 0.13067176531307076, "num_reviews": 1298590, "group": "High", "type": "Variability"}, {"rating": 5, "review_rate": 0.1748635900563289, "num_reviews": 1309811, "group": "Low", "type": "Variability"}, {"rating": 5, "review_rate": 0.13183107683926595, "num_reviews": 2440746, "group": "Medium", "type": "Variability"}, {"rating": 5, "review_rate": 0.14013427805811793, "num_reviews": 1225076, "group": "High", "type": "Variability"}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis2');
+      vegaEmbed("#vis2", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+    <script>
+    (function(vegaEmbed) {
+      var spec = {"config": {"view": {"continuousWidth": 300, "continuousHeight": 300}, "axis": {"grid": false, "labelFontSize": 11, "titleFontSize": 13}, "title": {"fontSize": 16}}, "data": {"name": "data-14b1dcadafc7e8af7e280225b6f191a0"}, "mark": {"type": "bar"}, "encoding": {"color": {"condition": {"param": "param_10", "field": "criticality_group", "scale": {"domain": ["Critical", "Neutral", "Lenient"], "range": ["#d73027", "#fc8d59", "#91bfdb"]}, "title": "User Criticality", "type": "nominal"}, "value": "lightgray"}, "tooltip": [{"field": "num_users", "type": "quantitative"}], "x": {"axis": {"labelAngle": 0}, "field": "vocalness_bin_str", "sort": ["0-10%", "10-20%", "20-30%", "30-40%", "40-50%", "50-60%", "60-70%", "70-80%", "80-90%", "90-100%"], "title": "User Review Rate", "type": "nominal"}, "xOffset": {"field": "criticality_group", "type": "nominal"}, "y": {"field": "num_users", "title": "Number of Users", "type": "quantitative"}}, "height": 350, "params": [{"name": "param_10", "select": {"type": "point", "fields": ["criticality_group"], "toggle": true}, "bind": "legend"}, {"name": "param_9", "select": {"type": "point", "fields": ["vocalness_bin_start"]}, "bind": {"input": "range", "max": 0.9, "min": 0, "name": "Minimum Review Rate: ", "step": 0.1}, "value": 0}], "title": "GoodReads Review Frequency Across User Types: Critical vs. Neutral vs. Lenient Readers", "transform": [{"filter": "(datum.vocalness_bin_start >= param_9.vocalness_bin_start)"}], "width": 700, "$schema": "https://vega.github.io/schema/vega-lite/v5.8.0.json", "datasets": {"data-14b1dcadafc7e8af7e280225b6f191a0": [{"criticality_group": "Critical", "vocalness_bin_str": "0-10%", "num_users": 189622, "vocalness_bin_start": 0.0, "vocalness_bin_start_pct": 0.0}, {"criticality_group": "Critical", "vocalness_bin_str": "10-20%", "num_users": 29107, "vocalness_bin_start": 0.1, "vocalness_bin_start_pct": 10.0}, {"criticality_group": "Critical", "vocalness_bin_str": "20-30%", "num_users": 16105, "vocalness_bin_start": 0.2, "vocalness_bin_start_pct": 20.0}, {"criticality_group": "Critical", "vocalness_bin_str": "30-40%", "num_users": 11090, "vocalness_bin_start": 0.3, "vocalness_bin_start_pct": 30.0}, {"criticality_group": "Critical", "vocalness_bin_str": "40-50%", "num_users": 8115, "vocalness_bin_start": 0.4, "vocalness_bin_start_pct": 40.0}, {"criticality_group": "Critical", "vocalness_bin_str": "50-60%", "num_users": 5301, "vocalness_bin_start": 0.5, "vocalness_bin_start_pct": 50.0}, {"criticality_group": "Critical", "vocalness_bin_str": "60-70%", "num_users": 4113, "vocalness_bin_start": 0.6, "vocalness_bin_start_pct": 60.0}, {"criticality_group": "Critical", "vocalness_bin_str": "70-80%", "num_users": 3310, "vocalness_bin_start": 0.7, "vocalness_bin_start_pct": 70.0}, {"criticality_group": "Critical", "vocalness_bin_str": "80-90%", "num_users": 2311, "vocalness_bin_start": 0.8, "vocalness_bin_start_pct": 80.0}, {"criticality_group": "Critical", "vocalness_bin_str": "90-100%", "num_users": 4023, "vocalness_bin_start": 0.9, "vocalness_bin_start_pct": 90.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "0-10%", "num_users": 188331, "vocalness_bin_start": 0.0, "vocalness_bin_start_pct": 0.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "10-20%", "num_users": 27488, "vocalness_bin_start": 0.1, "vocalness_bin_start_pct": 10.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "20-30%", "num_users": 14282, "vocalness_bin_start": 0.2, "vocalness_bin_start_pct": 20.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "30-40%", "num_users": 9416, "vocalness_bin_start": 0.3, "vocalness_bin_start_pct": 30.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "40-50%", "num_users": 6965, "vocalness_bin_start": 0.4, "vocalness_bin_start_pct": 40.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "50-60%", "num_users": 4192, "vocalness_bin_start": 0.5, "vocalness_bin_start_pct": 50.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "60-70%", "num_users": 3272, "vocalness_bin_start": 0.6, "vocalness_bin_start_pct": 60.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "70-80%", "num_users": 2512, "vocalness_bin_start": 0.7, "vocalness_bin_start_pct": 70.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "80-90%", "num_users": 1684, "vocalness_bin_start": 0.8, "vocalness_bin_start_pct": 80.0}, {"criticality_group": "Neutral", "vocalness_bin_str": "90-100%", "num_users": 3602, "vocalness_bin_start": 0.9, "vocalness_bin_start_pct": 90.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "0-10%", "num_users": 208091, "vocalness_bin_start": 0.0, "vocalness_bin_start_pct": 0.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "10-20%", "num_users": 24096, "vocalness_bin_start": 0.1, "vocalness_bin_start_pct": 10.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "20-30%", "num_users": 12383, "vocalness_bin_start": 0.2, "vocalness_bin_start_pct": 20.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "30-40%", "num_users": 9214, "vocalness_bin_start": 0.3, "vocalness_bin_start_pct": 30.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "40-50%", "num_users": 7610, "vocalness_bin_start": 0.4, "vocalness_bin_start_pct": 40.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "50-60%", "num_users": 3944, "vocalness_bin_start": 0.5, "vocalness_bin_start_pct": 50.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "60-70%", "num_users": 3587, "vocalness_bin_start": 0.6, "vocalness_bin_start_pct": 60.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "70-80%", "num_users": 2852, "vocalness_bin_start": 0.7, "vocalness_bin_start_pct": 70.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "80-90%", "num_users": 1953, "vocalness_bin_start": 0.8, "vocalness_bin_start_pct": 80.0}, {"criticality_group": "Lenient", "vocalness_bin_str": "90-100%", "num_users": 7800, "vocalness_bin_start": 0.9, "vocalness_bin_start_pct": 90.0}]}};
+      var embedOpt = {"mode": "vega-lite"};
+
+      function showError(el, error){
+          el.innerHTML = ('<div style="color:red;">'
+                          + '<p>JavaScript Error: ' + error.message + '</p>'
+                          + "<p>This usually means there's a typo in your chart specification. "
+                          + "See the javascript console for the full traceback.</p>"
+                          + '</div>');
+          throw error;
+      }
+      const el = document.getElementById('vis1');
+      vegaEmbed("#vis1", spec, embedOpt)
+        .catch(error => showError(el, error));
+    })(vegaEmbed);
+
+  </script>
+</body>
+</html>
+```
